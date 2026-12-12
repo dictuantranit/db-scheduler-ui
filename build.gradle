@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.4.5'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // db-scheduler core + Spring Boot auto-configuration
+    implementation 'com.github.kagkarlsson:db-scheduler-spring-boot-starter:16.12.0'
+
+    // db-scheduler-ui (Bekk) with built-in execution history logging
+    implementation 'no.bekk.db-scheduler-ui:db-scheduler-ui-starter:5.0.0'
+
+    // Embedded H2 database for quick local demo (swap with PostgreSQL/MySQL in production)
+    runtimeOnly 'com.h2database:h2'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
